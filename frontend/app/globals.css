@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --bg-card-hover: #1c1c28;
+  --bg-elevated: #1e1e2e;
+
+  /* Borders */
+  --border: #2a2a3a;
+  --border-subtle: #1e1e2c;
+  --border-bright: #3d3d55;
+
+  /* Text */
+  --text-primary: #f0f0f5;
+  --text-secondary: #c8c8d8;
+  --text-muted: #6b6b85;
+  --text-faint: #3d3d55;
+
+  /* Accent — Argument types */
+  --accent-claim: #4f8ef7;
+  --accent-claim-bg: rgba(79, 142, 247, 0.1);
+  --accent-claim-border: rgba(79, 142, 247, 0.25);
+
+  --accent-premise: #7c5cbf;
+  --accent-premise-bg: rgba(124, 92, 191, 0.1);
+  --accent-premise-border: rgba(124, 92, 191, 0.25);
+
+  --accent-evidence: #2eb87e;
+  --accent-evidence-bg: rgba(46, 184, 126, 0.1);
+  --accent-evidence-border: rgba(46, 184, 126, 0.25);
+
+  --accent-warrant: #e8a23c;
+  --accent-warrant-bg: rgba(232, 162, 60, 0.1);
+  --accent-warrant-border: rgba(232, 162, 60, 0.25);
+
+  --accent-counter: #e84c3d;
+  --accent-counter-bg: rgba(232, 76, 61, 0.1);
+  --accent-counter-border: rgba(232, 76, 61, 0.25);
+
+  /* Stance */
+  --accent-pro: #2eb87e;
+  --accent-con: #e84c3d;
+  --accent-neutral: #6b6b85;
+
+  /* Semantic */
+  --supports-color: #2eb87e;
+  --attacks-color: #e84c3d;
+  --qualifies-color: #6b6b85;
+
+  /* Fonts */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 8px 48px rgba(0, 0, 0, 0.6);
+  --shadow-glow-claim: 0 0 20px rgba(79, 142, 247, 0.15);
+  --shadow-glow-counter: 0 0 20px rgba(232, 76, 61, 0.15);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+.light {
+  --bg-primary: #f8f8fc;
+  --bg-secondary: #f0f0f8;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f5fb;
+  --bg-elevated: #ffffff;
+  --border: #e0e0ec;
+  --border-subtle: #ececf5;
+  --border-bright: #c8c8dc;
+  --text-primary: #0a0a1a;
+  --text-secondary: #2a2a45;
+  --text-muted: #7070a0;
+  --text-faint: #c0c0d8;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 0 8px 48px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Base Styles ───────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── Utility classes ───────────────────────────────────────── */
+
+/* Glassmorphism card */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grid pattern background */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Argument type colors */
+.type-claim     { color: var(--accent-claim); }
+.type-premise   { color: var(--accent-premise); }
+.type-evidence  { color: var(--accent-evidence); }
+.type-warrant   { color: var(--accent-warrant); }
+.type-counter   { color: var(--accent-counter); }
+
+.type-claim-bg     { background: var(--accent-claim-bg); border-color: var(--accent-claim-border); }
+.type-premise-bg   { background: var(--accent-premise-bg); border-color: var(--accent-premise-border); }
+.type-evidence-bg  { background: var(--accent-evidence-bg); border-color: var(--accent-evidence-border); }
+.type-warrant-bg   { background: var(--accent-warrant-bg); border-color: var(--accent-warrant-border); }
+.type-counter-bg   { background: var(--accent-counter-bg); border-color: var(--accent-counter-border); }
+
+/* Stance badges */
+.stance-pro     { color: var(--accent-pro); background: rgba(46, 184, 126, 0.12); }
+.stance-con     { color: var(--accent-con); background: rgba(232, 76, 61, 0.12); }
+.stance-neutral { color: var(--accent-neutral); background: rgba(107, 107, 133, 0.12); }
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent-claim), var(--accent-premise), var(--accent-counter));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* Strength meter colors */
+.strength-low    { color: var(--accent-counter); }
+.strength-mid    { color: var(--accent-warrant); }
+.strength-high   { color: var(--accent-evidence); }
+
+/* Pulse animation */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* React Flow override */
+.react-flow__background {
+  background-color: var(--bg-secondary) !important;
+}
+.react-flow__minimap {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+}
+.react-flow__controls {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+}
+.react-flow__controls-button {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  color: var(--text-muted) !important;
+}
+.react-flow__controls-button:hover {
+  background-color: var(--bg-elevated) !important;
+}

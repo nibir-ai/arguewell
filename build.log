@@ -1,0 +1,115 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+time="2026-04-04T00:35:26+05:30" level=warning msg="C:\\Users\\Nibir Biswas\\Documents\\ArgueWell\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image arguewell-frontend Building 
+ Image arguewell-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 754B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [base 1/2] FROM docker.io/library/node:20-alpine@sha256:f598378b5240225e6beab68fa9f356db1fb8efe55173e6d4d8153113bb8f333c
+#5 resolve docker.io/library/node:20-alpine@sha256:f598378b5240225e6beab68fa9f356db1fb8efe55173e6d4d8153113bb8f333c 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 2.32MB 1.4s done
+#6 DONE 1.4s
+
+#7 [deps 1/2] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [deps 2/2] RUN npm ci
+#8 CACHED
+
+#9 [builder 1/3] COPY --from=deps /app/node_modules ./node_modules
+#9 CACHED
+
+#10 [base 2/2] WORKDIR /app
+#10 CACHED
+
+#11 [builder 2/3] COPY . .
+#11 CACHED
+
+#12 [builder 3/3] RUN npm run build
+#12 0.577 
+#12 0.577 > frontend@0.1.0 build
+#12 0.577 > next build
+#12 0.577 
+#12 1.331   ▲ Next.js 14.2.35
+#12 1.332 
+#12 1.789    Creating an optimized production build ...
+#12 19.71  ✓ Compiled successfully
+#12 19.71    Linting and checking validity of types ...
+#12 24.17    Collecting page data ...
+#12 25.55    Generating static pages (0/6) ...
+#12 26.00    Generating static pages (1/6) 
+#12 26.00    Generating static pages (2/6) 
+#12 26.07    Generating static pages (4/6) 
+#12 26.21  ✓ Generating static pages (6/6)
+#12 26.82    Finalizing page optimization ...
+#12 26.82    Collecting build traces ...
+#12 38.46 
+#12 38.46 Route (app)                              Size     First Load JS
+#12 38.46 ┌ ○ /                                    8.95 kB         148 kB
+#12 38.46 ├ ○ /_not-found                          873 B          88.2 kB
+#12 38.46 ├ ƒ /analysis/[id]                       66.1 kB         205 kB
+#12 38.46 └ ○ /history                             4.07 kB         143 kB
+#12 38.46 + First Load JS shared by all            87.3 kB
+#12 38.46   ├ chunks/117-59cbd3aedd7d066d.js       31.7 kB
+#12 38.46   ├ chunks/fd9d1056-e5b9c7ececbed36e.js  53.6 kB
+#12 38.46   └ other shared chunks (total)          1.96 kB
+#12 38.46 
+#12 38.46 
+#12 38.46 ○  (Static)   prerendered as static content
+#12 38.46 ƒ  (Dynamic)  server-rendered on demand
+#12 38.46 
+#12 38.52 npm notice
+#12 38.52 npm notice New major version of npm available! 10.8.2 -> 11.12.1
+#12 38.52 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+#12 38.52 npm notice To update run: npm install -g npm@11.12.1
+#12 38.52 npm notice
+#12 DONE 38.6s
+
+#13 [runner 1/6] WORKDIR /app
+#13 CACHED
+
+#14 [runner 2/6] RUN addgroup --system --gid 1001 nodejs
+#14 CACHED
+
+#15 [runner 3/6] RUN adduser --system --uid 1001 nextjs
+#15 CACHED
+
+#16 [runner 4/6] COPY --from=builder /app/public ./public
+#16 CACHED
+
+#17 [runner 5/6] COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+#17 DONE 0.5s
+
+#18 [runner 6/6] COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 0.6s done
+#19 exporting manifest sha256:dd5ce841d3c96b866c0d2a9e140eec8b399f5696d6624a9e2c0e66ac8b2f1855 0.0s done
+#19 exporting config sha256:cffecfe9e357cfc103a82da753a8b7100655f5797a223b00a82259307a1dd484 0.0s done
+#19 exporting attestation manifest sha256:6ad760f89cd9b20974b705f1b5b747cf838fc49859bee6aeb0f8b977d3da1c06 0.0s done
+#19 exporting manifest list sha256:89f490bc6892da2683f99bdb869400af4d369fa7b3c0fcffed59f80f112341b4 0.0s done
+#19 naming to docker.io/library/arguewell-frontend:latest done
+#19 unpacking to docker.io/library/arguewell-frontend:latest
+#19 unpacking to docker.io/library/arguewell-frontend:latest 0.6s done
+#19 DONE 1.4s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image arguewell-frontend Built 
